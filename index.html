@@ -1,46 +1,169 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Карта поиска работы</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5fc;color:#161c36;font:16px system-ui,sans-serif}header{padding:22px clamp(16px,4vw,60px);background:white;border-bottom:1px solid #dce1ee}h1{margin:0;font-size:clamp(26px,4vw,42px)}p{margin:8px 0 16px;color:#424c65}nav{display:flex;flex-wrap:wrap;gap:8px}label,button{font:inherit;cursor:pointer}label,.reset{border:1px solid #c5cfe5;border-radius:8px;background:white;padding:7px 10px;color:#212b49}input{accent-color:var(--tone)}main{overflow:auto;padding:24px 20px 50px}#canvas{width:max-content;min-width:100%;display:flex;flex-direction:column;align-items:center}#root{color:white;background:#202b51;border-radius:12px;padding:15px 22px;font-weight:750}#rail{height:32px;border-left:3px solid #52628e}#map{display:flex;justify-content:center;gap:18px;position:relative;padding:0 8px;isolation:isolate}.links{position:absolute;inset:0;width:100%;height:34px;z-index:-1;overflow:visible}.branch{width:222px;padding-top:33px;transition:opacity .15s}.branch[hidden]{display:none}.branch.dim{opacity:.32}.branch.active .name{outline:3px solid #171c30;outline-offset:3px}.name{border:0;background:var(--tone);color:#fff;width:100%;min-height:56px;padding:9px 10px;border-radius:10px;font-weight:740}.step{margin:13px 0 0;position:relative;background:white;border:1px solid #c6d0e6;border-left:4px solid var(--tone);border-radius:8px;padding:9px 10px;font-size:14px}.step:before{content:'';display:block;position:absolute;left:50%;height:14px;top:-14px;border-left:2px solid var(--tone)}#empty{text-align:center}.reset:focus-visible,.name:focus-visible,input:focus-visible{outline:3px solid #202b51;outline-offset:4px}</style><header><h1>Карта поиска работы</h1><p>Галочки скрывают ветки. Нажми на название ветки, чтобы выделить ее на карте.</p><nav aria-label="Видимость веток"><label style="--tone:#284de3"><input type="checkbox" checked data-toggle="0"> Поиск вакансий</label><label style="--tone:#006d62"><input type="checkbox" checked data-toggle="1"> Отбор</label><label style="--tone:#a0306d"><input type="checkbox" checked data-toggle="2"> Рассылка</label><label style="--tone:#6544b9"><input type="checkbox" checked data-toggle="3"> Облачная работа</label><label style="--tone:#894d05"><input type="checkbox" checked data-toggle="4"> Обучение</label><label style="--tone:#244abc"><input type="checkbox" checked data-toggle="5"> Отклики и собеседования</label><label style="--tone:#16724e"><input type="checkbox" checked data-toggle="6"> Резюме и профили</label><label style="--tone:#863564"><input type="checkbox" checked data-toggle="7"> Поиск вне HH</label><label style="--tone:#4d46a6"><input type="checkbox" checked data-toggle="8"> Портфолио</label><button class="reset" type="button">Показать все</button></nav></header><main><div id="canvas"><div id="root">Поиск работы и развитие бота</div><div id="rail"></div><div id="map"><svg class="links" aria-hidden="true"></svg><section class="branch" style="--tone:#284de3" data-id="0"><button class="name" type="button" aria-pressed="false">Поиск вакансий</button><div class="step">Почта, RSS, HH и Apify</div><div class="step">Карьерные сайты работодателей</div><div class="step">Чтение полной карточки</div><div class="step">Карточка доступна → передать в отбор</div><div class="step">Карточка недоступна → отметить в сводке</div></section><section class="branch" style="--tone:#006d62" data-id="1"><button class="name" type="button" aria-pressed="false">Отбор</button><div class="step">Опыт L2 и сопровождение приложений</div><div class="step">Сверить город и формат</div><div class="step">Сверить оплату и условия</div><div class="step">Сверить требования и историю</div><div class="step">Подходит → приоритет или резерв</div><div class="step">Уже обработана → пропустить повтор</div></section><section class="branch" style="--tone:#a0306d" data-id="2"><button class="name" type="button" aria-pressed="false">Рассылка</button><div class="step">Карточка вакансии</div><div class="step">Черновик сопроводительного</div><div class="step">Отправка в Telegram</div><div class="step">Сохранить подтверждение доставки</div><div class="step">Показать результат проверки источников</div></section><section class="branch" style="--tone:#6544b9" data-id="3"><button class="name" type="button" aria-pressed="false">Облачная работа</button><div class="step">GitHub Actions запускает поиск</div><div class="step">Cloudflare Worker отвечает на команды</div><div class="step">Хранение состояния</div><div class="step">D1 хранит статусы и учебный прогресс</div><div class="step">Проверить плановые запуски и сбои источников</div></section><section class="branch" style="--tone:#894d05" data-id="4"><button class="name" type="button" aria-pressed="false">Обучение</button><div class="step">API и SQL</div><div class="step">Linux и диагностика по логам</div><div class="step">Support QA и мониторинг</div><div class="step">Сверить доступные уроки</div><div class="step">Дополнить следующий этап</div><div class="step">Проверить тесты и сохранение прогресса</div></section><section class="branch" style="--tone:#244abc" data-id="5"><button class="name" type="button" aria-pressed="false">Отклики и собеседования</button><div class="step">Проверить фикс, формат и график</div><div class="step">Подготовить письмо и отклик</div><div class="step">Уточнить обязанности, команду и нагрузку</div></section><section class="branch" style="--tone:#16724e" data-id="6"><button class="name" type="button" aria-pressed="false">Резюме и профили</button><div class="step">Резюме на площадках</div><div class="step">LinkedIn, Сетка и другие площадки</div><div class="step">Сравнить просмотры и ответы</div><div class="step">Понять, где нужны правки</div></section><section class="branch" style="--tone:#863564" data-id="7"><button class="name" type="button" aria-pressed="false">Поиск вне HH</button><div class="step">Банки, ритейл, производство и логистика</div><div class="step">Проверить каталоги и условия найма</div><div class="step">Добавить источники с полными карточками</div></section><section class="branch" style="--tone:#4d46a6" data-id="8"><button class="name" type="button" aria-pressed="false">Портфолио</button><div class="step">Учебные примеры диагностики и документации</div><div class="step">Подготовить примеры для портфолио</div><div class="step">Пополнять обезличенными кейсами</div></section></div><p id="empty" hidden>Все ветки скрыты. Выбери нужную или нажми «Показать все».</p></div></main><script>
-const boxes = Array.from(document.querySelectorAll('[data-toggle]'));
-const branches = Array.from(document.querySelectorAll('.branch'));
-const map = document.querySelector('#map');
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта поиска работы</title>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:light; color:#203039; background:#f1f4f2; font:15px/1.45 "Segoe UI",system-ui,sans-serif }
+body { margin:0 }
+button { font:inherit; cursor:pointer }
+header, main { max-width:1640px; margin:auto; padding-inline:clamp(16px,3vw,48px) }
+header { display:flex; align-items:end; justify-content:space-between; gap:14px; padding-block:30px 18px }
+h1 { margin:0; font-size:clamp(28px,3.4vw,48px); font-weight:700; letter-spacing:-.045em; line-height:1.08 }
+.reset { border:1px solid #a9b8b2; background:#fff; border-radius:5px; padding:8px 12px; color:inherit; white-space:nowrap }
+.canvas { position:relative; isolation:isolate; min-height:52vh; padding:26px clamp(12px,2vw,30px) 36px; border:1px solid #bac9c3; border-radius:9px; background:#fbfdfb radial-gradient(#cdd9d3 1px,transparent 1px) 0 0/16px 16px }
+.links { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1 }
+.root { width:max-content; margin:auto; padding:8px 15px; color:white; background:#253b42; border-radius:4px; font-weight:650 }
+.groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 330px),1fr)); gap:30px 20px; margin-top:44px }
+.group { min-width:0 }
+.group h2 { width:fit-content; margin:0 auto; padding:3px 9px; border:1px solid var(--tone); border-radius:4px; background:#fbfdfb; color:var(--tone); font-size:16px }
+.branches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 100px),1fr)); gap:8px; margin-top:29px; align-items:start }
+.branch { min-width:0; background:#fbfdfb; border-top:3px solid var(--tone); border-bottom:1px solid #cdd9d3; padding:0 7px 7px }
+.branch.active { outline:2px solid var(--tone); outline-offset:2px }
+.dim { opacity:.32 }
+.name { text-align:left; font-size:13px; font-weight:700; color:var(--tone); border:0; background:transparent; padding:7px 0; min-height:48px; width:100%; overflow-wrap:anywhere }
+.name:hover { text-decoration:underline }
+.step-list { margin:1px 0 0; padding:0 0 0 8px; list-style:none; border-left:1px solid var(--tone) }
+.step { position:relative; font-size:12px; padding:2px 0 8px 2px; overflow-wrap:anywhere }
+.step:last-child { padding-bottom:1px }
+.step::before { content:""; position:absolute; left:-11px; top:8px; width:5px; height:5px; background:var(--tone); border-radius:50% }
+nav { display:flex; flex-wrap:wrap; gap:7px 16px; padding:0 0 16px }
+label { display:inline-flex; gap:5px; align-items:center; font-size:13px; cursor:pointer }
+input { accent-color:var(--tone); margin:0; width:15px; height:15px }
+:focus-visible { outline:2px solid #174d8b; outline-offset:3px }
+#empty { text-align:center; margin:40px 0 0 }
+[hidden] { display:none !important }
+@media(max-width:1150px) { .groups { grid-template-columns:1fr; gap:29px; } .group h2 { margin-left:0 } .root { margin-left:0 } .branches { margin-left:16px; gap:12px } .step { font-size:13px } }
+@media(max-width:530px) { header { align-items:start } .reset { font-size:12px } .branches { grid-template-columns:1fr } .name { min-height:0; font-size:15px } .branch { padding-left:11px } }
+</style>
+</head>
+<body>
+<header><h1>Карта поиска работы</h1><button class="reset" type="button">Показать все</button></header>
+<main>
+<nav aria-label="Видимость веток"><label style="--tone:#20645c"><input type="checkbox" checked value="0">Поиск вакансий</label>
+<label style="--tone:#20645c"><input type="checkbox" checked value="1">Отбор</label>
+<label style="--tone:#20645c"><input type="checkbox" checked value="7">Поиск вне HH</label>
+<label style="--tone:#884b34"><input type="checkbox" checked value="5">Отклики и собеседования</label>
+<label style="--tone:#884b34"><input type="checkbox" checked value="6">Резюме и профили</label>
+<label style="--tone:#884b34"><input type="checkbox" checked value="8">Портфолио</label>
+<label style="--tone:#415992"><input type="checkbox" checked value="2">Рассылка</label>
+<label style="--tone:#415992"><input type="checkbox" checked value="3">Облачная работа</label>
+<label style="--tone:#415992"><input type="checkbox" checked value="4">Обучение</label></nav>
+<div class="canvas">
+<svg class="links" aria-hidden="true"></svg>
+<div class="root">Поиск работы и развитие бота</div>
+<div class="groups">
+<section class="group" style="--tone:#20645c">
+<h2>Вакансии</h2>
+<div class="branches">
+<section class="branch" data-id="0"><button type="button" class="name" aria-pressed="false">Поиск вакансий</button><ul class="step-list"><li class="step">Почта, RSS, HH и Apify</li><li class="step">Карьерные сайты работодателей</li><li class="step">Чтение полной карточки</li><li class="step">Карточка доступна → передать в отбор</li><li class="step">Карточка недоступна → отметить в сводке</li></ul></section>
+<section class="branch" data-id="1"><button type="button" class="name" aria-pressed="false">Отбор</button><ul class="step-list"><li class="step">Опыт L2 и сопровождение приложений</li><li class="step">Сверить город и формат</li><li class="step">Сверить оплату и условия</li><li class="step">Сверить требования и историю</li><li class="step">Подходит → приоритет или резерв</li><li class="step">Уже обработана → пропустить повтор</li></ul></section>
+<section class="branch" data-id="7"><button type="button" class="name" aria-pressed="false">Поиск вне HH</button><ul class="step-list"><li class="step">Банки, ритейл, производство и логистика</li><li class="step">Проверить каталоги и условия найма</li><li class="step">Добавить источники с полными карточками</li></ul></section>
+</div></section>
+<section class="group" style="--tone:#884b34">
+<h2>Карьерные материалы</h2>
+<div class="branches">
+<section class="branch" data-id="5"><button type="button" class="name" aria-pressed="false">Отклики и собеседования</button><ul class="step-list"><li class="step">Проверить фикс, формат и график</li><li class="step">Подготовить письмо и отклик</li><li class="step">Уточнить обязанности, команду и нагрузку</li></ul></section>
+<section class="branch" data-id="6"><button type="button" class="name" aria-pressed="false">Резюме и профили</button><ul class="step-list"><li class="step">Резюме на площадках</li><li class="step">LinkedIn, Сетка и другие площадки</li><li class="step">Сравнить просмотры и ответы</li><li class="step">Понять, где нужны правки</li></ul></section>
+<section class="branch" data-id="8"><button type="button" class="name" aria-pressed="false">Портфолио</button><ul class="step-list"><li class="step">Учебные примеры диагностики и документации</li><li class="step">Подготовить примеры для портфолио</li><li class="step">Пополнять обезличенными кейсами</li></ul></section>
+</div></section>
+<section class="group" style="--tone:#415992">
+<h2>Бот и обучение</h2>
+<div class="branches">
+<section class="branch" data-id="2"><button type="button" class="name" aria-pressed="false">Рассылка</button><ul class="step-list"><li class="step">Карточка вакансии</li><li class="step">Черновик сопроводительного</li><li class="step">Отправка в Telegram</li><li class="step">Сохранить подтверждение доставки</li><li class="step">Показать результат проверки источников</li></ul></section>
+<section class="branch" data-id="3"><button type="button" class="name" aria-pressed="false">Облачная работа</button><ul class="step-list"><li class="step">GitHub Actions запускает поиск</li><li class="step">Cloudflare Worker отвечает на команды</li><li class="step">Хранение состояния</li><li class="step">D1 хранит статусы и учебный прогресс</li><li class="step">Проверить плановые запуски и сбои источников</li></ul></section>
+<section class="branch" data-id="4"><button type="button" class="name" aria-pressed="false">Обучение</button><ul class="step-list"><li class="step">API и SQL</li><li class="step">Linux и диагностика по логам</li><li class="step">Support QA и мониторинг</li><li class="step">Сверить доступные уроки</li><li class="step">Дополнить следующий этап</li><li class="step">Проверить тесты и сохранение прогресса</li></ul></section>
+</div></section>
+</div>
+<p id="empty" hidden>Все ветки скрыты.</p>
+</div>
+</main>
+<script>
+const canvas = document.querySelector('.canvas');
+const root = document.querySelector('.root');
 const links = document.querySelector('.links');
-let focus = null;
-function render() {
-  branches.forEach((branch, i) => {
-    branch.hidden = !boxes[i].checked;
-    branch.classList.toggle('active', focus === i);
-    branch.classList.toggle('dim', focus !== null && focus !== i);
-    branch.querySelector('button').setAttribute('aria-pressed', String(focus === i));
-  });
-  const visible = branches.filter(branch => !branch.hidden);
-  document.querySelector('#empty').hidden = Boolean(visible.length);
-  document.querySelector('#rail').hidden = !visible.length;
-  const center = map.clientWidth / 2;
-  links.replaceChildren(...visible.map(branch => {
-    const index = Number(branch.dataset.id);
-    const x = branch.offsetLeft + branch.offsetWidth / 2;
-    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d', 'M '+center+' 0 C '+center+' 19 '+x+' 10 '+x+' 34');
-    path.setAttribute('stroke',getComputedStyle(branch).getPropertyValue('--tone'));
-    path.setAttribute('fill','none');
-    path.setAttribute('stroke-width','3');
-    path.setAttribute('opacity',focus === null || focus === index ? '1' : '.24');
-    return path;
-  }));
+const boxes = Array.from(document.querySelectorAll('nav input'));
+const groups = Array.from(document.querySelectorAll('.group'));
+const branches = Array.from(document.querySelectorAll('.branch'));
+let selected = null;
+
+function drawLinks() {
+  const bounds = links.getBoundingClientRect();
+  const stacked = matchMedia('(max-width:1150px)').matches;
+  const narrow = matchMedia('(max-width:530px)').matches;
+  function point(element, side) {
+    const rect = element.getBoundingClientRect();
+    const x = side === 'left' ? rect.left : rect.left + rect.width / 2;
+    const y = side === 'bottom' ? rect.bottom : side === 'top' ? rect.top : rect.top + rect.height / 2;
+    return [x - bounds.left, y - bounds.top];
+  }
+  const paths = [];
+  function line(from, to, color, muted, bendX) {
+    const [x, y] = from;
+    const [endX, endY] = to;
+    const mid = y + Math.min(18, (endY - y) / 2);
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const route = bendX === undefined
+      ? `M${x} ${y} V${mid} H${endX} V${endY}`
+      : `M${x} ${y} H${bendX} V${endY} H${endX}`;
+    path.setAttribute('d', route);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', color);
+    path.setAttribute('stroke-width', '1.5');
+    if (muted) path.setAttribute('opacity', '.25');
+    paths.push(path);
+  }
+  for (const group of groups.filter(group => !group.hidden)) {
+    const heading = group.querySelector('h2');
+    const color = getComputedStyle(group).getPropertyValue('--tone');
+    const visible = Array.from(group.querySelectorAll('.branch')).filter(branch => !branch.hidden);
+    const muted = selected !== null && !visible.some(branch => branch.dataset.id === selected);
+    const rootStart = point(root, stacked ? 'left' : 'bottom');
+    line(rootStart, point(heading, stacked ? 'left' : 'top'), color, muted, stacked ? rootStart[0] - 7 : undefined);
+    for (const branch of visible) {
+      const start = point(heading, narrow ? 'left' : 'bottom');
+      line(start, point(branch, narrow ? 'left' : 'top'), color, branch.classList.contains('dim'), narrow ? start[0] + 5 : undefined);
+    }
+  }
+  links.replaceChildren(...paths);
 }
-boxes.forEach((box,i)=>box.addEventListener('change',()=>{
-  if (!box.checked && focus === i) focus = null;
+
+function render() {
+  const visible = new Set(boxes.filter(box => box.checked).map(box => box.value));
+  if (!visible.has(selected)) selected = null;
+  for (const branch of branches) {
+    const id = branch.dataset.id;
+    branch.hidden = !visible.has(id);
+    branch.classList.toggle('active', id === selected);
+    branch.classList.toggle('dim', selected !== null && id !== selected);
+    branch.querySelector('button').setAttribute('aria-pressed', String(id === selected));
+  }
+  for (const group of groups) group.hidden = !group.querySelector('.branch:not([hidden])');
+  document.querySelector('#empty').hidden = visible.size > 0;
+  drawLinks();
+}
+
+boxes.forEach(box => box.addEventListener('change', render));
+branches.forEach(branch => branch.querySelector('button').addEventListener('click', () => {
+  selected = selected === branch.dataset.id ? null : branch.dataset.id;
   render();
 }));
-branches.forEach((branch,i)=>branch.querySelector('button').addEventListener('click',()=>{
-  focus = focus === i ? null : i;
-  render();
-}));
-document.querySelector('.reset').addEventListener('click',()=>{
-  boxes.forEach(box=>{box.checked=true;});
-  focus=null;
+document.querySelector('.reset').addEventListener('click', () => {
+  boxes.forEach(box => { box.checked = true; });
+  selected = null;
   render();
 });
-window.addEventListener('resize',render);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && selected !== null) {
+    selected = null;
+    render();
+  }
+});
+new ResizeObserver(drawLinks).observe(canvas);
+window.addEventListener('resize', drawLinks);
 render();
-</script></html>
+</script>
+</body>
+</html>
