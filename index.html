@@ -6,37 +6,59 @@
 <title>Карта поиска работы</title>
 <style>
 * { box-sizing:border-box }
-:root { color-scheme:light; color:#203039; background:#f1f4f2; font:15px/1.45 "Segoe UI",system-ui,sans-serif }
 body { margin:0 }
 button { font:inherit; cursor:pointer }
-header, main { max-width:1640px; margin:auto; padding-inline:clamp(16px,3vw,48px) }
-header { display:flex; align-items:end; justify-content:space-between; gap:14px; padding-block:30px 18px }
-h1 { margin:0; font-size:clamp(28px,3.4vw,48px); font-weight:700; letter-spacing:-.045em; line-height:1.08 }
-.reset { border:1px solid #a9b8b2; background:#fff; border-radius:5px; padding:8px 12px; color:inherit; white-space:nowrap }
-.canvas { position:relative; isolation:isolate; min-height:52vh; padding:26px clamp(12px,2vw,30px) 36px; border:1px solid #bac9c3; border-radius:9px; background:#fbfdfb radial-gradient(#cdd9d3 1px,transparent 1px) 0 0/16px 16px }
-.links { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1 }
-.root { width:max-content; margin:auto; padding:8px 15px; color:white; background:#253b42; border-radius:4px; font-weight:650 }
-.groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 330px),1fr)); gap:30px 20px; margin-top:44px }
-.group { min-width:0 }
-.group h2 { width:fit-content; margin:0 auto; padding:3px 9px; border:1px solid var(--tone); border-radius:4px; background:#fbfdfb; color:var(--tone); font-size:16px }
-.branches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 100px),1fr)); gap:8px; margin-top:29px; align-items:start }
-.branch { min-width:0; background:#fbfdfb; border-top:3px solid var(--tone); border-bottom:1px solid #cdd9d3; padding:0 7px 7px }
-.branch.active { outline:2px solid var(--tone); outline-offset:2px }
-.dim { opacity:.32 }
-.name { text-align:left; font-size:13px; font-weight:700; color:var(--tone); border:0; background:transparent; padding:7px 0; min-height:48px; width:100%; overflow-wrap:anywhere }
+header, main { max-width:1580px; margin:auto; padding-inline:clamp(14px,3vw,46px) }
+header { display:flex; justify-content:space-between; gap:10px }
+h1 { margin:0; font-size:clamp(27px,3.3vw,48px); line-height:1.08 }
+.reset { border:1px solid #a9b8c7; background:white; padding:7px 11px; color:inherit; white-space:nowrap }
+.canvas { margin-bottom:30px }
+.dim { opacity:.35 }
+.name { text-align:left; font-weight:700; color:var(--tone); border:0; background:transparent }
 .name:hover { text-decoration:underline }
-.step-list { margin:1px 0 0; padding:0 0 0 8px; list-style:none; border-left:1px solid var(--tone) }
-.step { position:relative; font-size:12px; padding:2px 0 8px 2px; overflow-wrap:anywhere }
-.step:last-child { padding-bottom:1px }
-.step::before { content:""; position:absolute; left:-11px; top:8px; width:5px; height:5px; background:var(--tone); border-radius:50% }
-nav { display:flex; flex-wrap:wrap; gap:7px 16px; padding:0 0 16px }
+.step-list { list-style:none }
+.step { position:relative; line-height:1.35 }
+.step::before { content:""; position:absolute; border-radius:50% }
+nav { display:flex; flex-wrap:wrap; padding-bottom:15px }
 label { display:inline-flex; gap:5px; align-items:center; font-size:13px; cursor:pointer }
-input { accent-color:var(--tone); margin:0; width:15px; height:15px }
+input { accent-color:var(--tone); margin:0 }
 :focus-visible { outline:2px solid #174d8b; outline-offset:3px }
-#empty { text-align:center; margin:40px 0 0 }
 [hidden] { display:none !important }
-@media(max-width:1150px) { .groups { grid-template-columns:1fr; gap:29px; } .group h2 { margin-left:0 } .root { margin-left:0 } .branches { margin-left:16px; gap:12px } .step { font-size:13px } }
-@media(max-width:530px) { header { align-items:start } .reset { font-size:12px } .branches { grid-template-columns:1fr } .name { min-height:0; font-size:15px } .branch { padding-left:11px } }
+
+/* Route diagram */
+:root { background:#e9eef5; color:#172733; font-family:"Trebuchet MS","Segoe UI",sans-serif }
+header { padding-block:32px 20px; align-items:center }
+h1 { font-weight:800; letter-spacing:-.04em }
+.canvas { padding:30px 32px 48px; background:#fff; border-color:#adbccc; border-radius:0 }
+.root { margin:0; padding:0 0 0 38px; color:#172733; background:none; position:relative; font-size:19px }
+.root::before { content:""; position:absolute; left:0; top:3px; width:22px; height:22px; border:5px double #233a51; border-radius:50%; background:white }
+.groups { display:block; margin:23px 0 0 11px; padding-left:26px; border-left:3px solid #233a51 }
+.group { margin:0; padding:15px 0 22px; position:relative }
+.group + .group { border-top:1px solid #d9e0e9 }
+.group h2 { position:relative; margin:0; border:none; padding:0; font-size:19px; letter-spacing:-.02em; background:none }
+.group h2::before { content:""; position:absolute; left:-31px; top:9px; width:7px; height:7px; border:2px solid var(--tone); border-radius:50%; background:white }
+.branches { display:block; margin:2px 0 0; border-left:2px solid var(--tone); padding-left:12px }
+.branch { display:grid; grid-template-columns:clamp(125px,15vw,226px) 1fr; grid-template-rows:auto; border:0; padding:13px 0 7px; background:transparent; position:relative; align-items:start }
+.branch::before { content:""; width:13px; border-top:2px solid var(--tone); position:absolute; left:-14px; top:25px }
+.name { min-height:0; padding:3px 10px 3px 0; font-size:14px }
+.branch.active { outline:0; background:#ebf1f6 }
+.branch.active .name { text-decoration:underline }
+.step-list { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; margin:10px 0 0; padding:0; border:0; position:relative }
+.step-list::before { content:""; position:absolute; left:0; right:0; top:2px; border-top:3px solid var(--tone) }
+.step { padding:17px 9px 2px 0; font-size:12px; max-width:180px }
+.step::before { left:0; top:-1px; width:8px; height:8px; border:2px solid var(--tone); background:white }
+.step:last-child { padding-bottom:2px }
+.links { display:none }
+nav { gap:8px 15px }
+@media(max-width:900px) {
+  .branch { grid-template-columns:1fr }
+  .step-list { grid-auto-flow:row; grid-auto-columns:auto; margin:5px 0 1px 5px; padding-left:13px; border-left:2px solid var(--tone) }
+  .step-list::before { display:none }
+  .step { padding:3px 0 4px; max-width:none; font-size:13px }
+  .step::before { left:-18px; top:7px; width:7px; height:7px }
+}
+@media(max-width:530px) { .canvas { padding-inline:16px } .groups { padding-left:18px } .group h2::before { left:-23px } .root { font-size:16px } }
+
 </style>
 </head>
 <body>
@@ -52,7 +74,6 @@ input { accent-color:var(--tone); margin:0; width:15px; height:15px }
 <label style="--tone:#415992"><input type="checkbox" checked value="3">Облачная работа</label>
 <label style="--tone:#415992"><input type="checkbox" checked value="4">Обучение</label></nav>
 <div class="canvas">
-<svg class="links" aria-hidden="true"></svg>
 <div class="root">Поиск работы и развитие бота</div>
 <div class="groups">
 <section class="group" style="--tone:#20645c">
@@ -81,54 +102,10 @@ input { accent-color:var(--tone); margin:0; width:15px; height:15px }
 </div>
 </main>
 <script>
-const canvas = document.querySelector('.canvas');
-const root = document.querySelector('.root');
-const links = document.querySelector('.links');
 const boxes = Array.from(document.querySelectorAll('nav input'));
 const groups = Array.from(document.querySelectorAll('.group'));
 const branches = Array.from(document.querySelectorAll('.branch'));
 let selected = null;
-
-function drawLinks() {
-  const bounds = links.getBoundingClientRect();
-  const stacked = matchMedia('(max-width:1150px)').matches;
-  const narrow = matchMedia('(max-width:530px)').matches;
-  function point(element, side) {
-    const rect = element.getBoundingClientRect();
-    const x = side === 'left' ? rect.left : rect.left + rect.width / 2;
-    const y = side === 'bottom' ? rect.bottom : side === 'top' ? rect.top : rect.top + rect.height / 2;
-    return [x - bounds.left, y - bounds.top];
-  }
-  const paths = [];
-  function line(from, to, color, muted, bendX) {
-    const [x, y] = from;
-    const [endX, endY] = to;
-    const mid = y + Math.min(18, (endY - y) / 2);
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    const route = bendX === undefined
-      ? `M${x} ${y} V${mid} H${endX} V${endY}`
-      : `M${x} ${y} H${bendX} V${endY} H${endX}`;
-    path.setAttribute('d', route);
-    path.setAttribute('fill', 'none');
-    path.setAttribute('stroke', color);
-    path.setAttribute('stroke-width', '1.5');
-    if (muted) path.setAttribute('opacity', '.25');
-    paths.push(path);
-  }
-  for (const group of groups.filter(group => !group.hidden)) {
-    const heading = group.querySelector('h2');
-    const color = getComputedStyle(group).getPropertyValue('--tone');
-    const visible = Array.from(group.querySelectorAll('.branch')).filter(branch => !branch.hidden);
-    const muted = selected !== null && !visible.some(branch => branch.dataset.id === selected);
-    const rootStart = point(root, stacked ? 'left' : 'bottom');
-    line(rootStart, point(heading, stacked ? 'left' : 'top'), color, muted, stacked ? rootStart[0] - 7 : undefined);
-    for (const branch of visible) {
-      const start = point(heading, narrow ? 'left' : 'bottom');
-      line(start, point(branch, narrow ? 'left' : 'top'), color, branch.classList.contains('dim'), narrow ? start[0] + 5 : undefined);
-    }
-  }
-  links.replaceChildren(...paths);
-}
 
 function render() {
   const visible = new Set(boxes.filter(box => box.checked).map(box => box.value));
@@ -142,7 +119,6 @@ function render() {
   }
   for (const group of groups) group.hidden = !group.querySelector('.branch:not([hidden])');
   document.querySelector('#empty').hidden = visible.size > 0;
-  drawLinks();
 }
 
 boxes.forEach(box => box.addEventListener('change', render));
@@ -161,9 +137,8 @@ document.addEventListener('keydown', event => {
     render();
   }
 });
-new ResizeObserver(drawLinks).observe(canvas);
-window.addEventListener('resize', drawLinks);
 render();
 </script>
 </body>
 </html>
+
