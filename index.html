@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Карта поиска работы</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fc;color:#161c36;font:16px system-ui,sans-serif}header{padding:22px clamp(16px,4vw,60px);background:white;border-bottom:1px solid #dce1ee}h1{margin:0;font-size:clamp(26px,4vw,42px)}p{margin:8px 0 16px;color:#424c65}nav{display:flex;flex-wrap:wrap;gap:8px}label,button{font:inherit;cursor:pointer}label,.reset{border:1px solid #c5cfe5;border-radius:8px;background:white;padding:7px 10px;color:#212b49}input{accent-color:var(--tone)}main{overflow:auto;padding:24px 20px 50px}#canvas{width:max-content;min-width:100%;display:flex;flex-direction:column;align-items:center}#root{color:white;background:#202b51;border-radius:12px;padding:15px 22px;font-weight:750}#rail{height:32px;border-left:3px solid #52628e}#map{display:flex;justify-content:center;gap:18px;position:relative;padding:0 8px;isolation:isolate}.links{position:absolute;inset:0;width:100%;height:34px;z-index:-1;overflow:visible}.branch{width:222px;padding-top:33px;transition:opacity .15s}.branch[hidden]{display:none}.branch.dim{opacity:.32}.branch.active .name{outline:3px solid #171c30;outline-offset:3px}.name{border:0;background:var(--tone);color:#fff;width:100%;min-height:56px;padding:9px 10px;border-radius:10px;font-weight:740}.step{margin:13px 0 0;position:relative;background:white;border:1px solid #c6d0e6;border-left:4px solid var(--tone);border-radius:8px;padding:9px 10px;font-size:14px}.step:before{content:'';display:block;position:absolute;left:50%;height:14px;top:-14px;border-left:2px solid var(--tone)}#empty{text-align:center}.reset:focus-visible,.name:focus-visible,input:focus-visible{outline:3px solid #202b51;outline-offset:4px}</style><header><h1>Карта поиска работы</h1><p>Галочки скрывают ветки. Нажми на название ветки, чтобы выделить ее на карте.</p><nav aria-label="Видимость веток"><label style="--tone:#284de3"><input type="checkbox" checked data-toggle="0"> Поиск вакансий</label><label style="--tone:#006d62"><input type="checkbox" checked data-toggle="1"> Отбор</label><label style="--tone:#a0306d"><input type="checkbox" checked data-toggle="2"> Рассылка</label><label style="--tone:#6544b9"><input type="checkbox" checked data-toggle="3"> Облачная работа</label><label style="--tone:#894d05"><input type="checkbox" checked data-toggle="4"> Обучение</label><label style="--tone:#244abc"><input type="checkbox" checked data-toggle="5"> Отклики и собеседования</label><label style="--tone:#16724e"><input type="checkbox" checked data-toggle="6"> Резюме и профили</label><label style="--tone:#863564"><input type="checkbox" checked data-toggle="7"> Поиск вне HH</label><label style="--tone:#4d46a6"><input type="checkbox" checked data-toggle="8"> Портфолио</label><button class="reset" type="button">Показать все</button></nav></header><main><div id="canvas"><div id="root">Поиск работы и развитие бота</div><div id="rail"></div><div id="map"><svg class="links" aria-hidden="true"></svg><section class="branch" style="--tone:#284de3" data-id="0"><button class="name" type="button" aria-pressed="false">Поиск вакансий</button><div class="step">Почта, RSS, HH и Apify</div><div class="step">Карьерные сайты работодателей</div><div class="step">Чтение полной карточки</div><div class="step">Карточка доступна → передать в отбор</div><div class="step">Карточка недоступна → отметить в сводке</div></section><section class="branch" style="--tone:#006d62" data-id="1"><button class="name" type="button" aria-pressed="false">Отбор</button><div class="step">Опыт L2 и сопровождение приложений</div><div class="step">Сверить город и формат</div><div class="step">Сверить оплату и условия</div><div class="step">Сверить требования и историю</div><div class="step">Подходит → приоритет или резерв</div><div class="step">Уже обработана → пропустить повтор</div></section><section class="branch" style="--tone:#a0306d" data-id="2"><button class="name" type="button" aria-pressed="false">Рассылка</button><div class="step">Карточка вакансии</div><div class="step">Черновик сопроводительного</div><div class="step">Отправка в Telegram</div><div class="step">Сохранить подтверждение доставки</div><div class="step">Показать результат проверки источников</div></section><section class="branch" style="--tone:#6544b9" data-id="3"><button class="name" type="button" aria-pressed="false">Облачная работа</button><div class="step">GitHub Actions запускает поиск</div><div class="step">Cloudflare Worker отвечает на команды</div><div class="step">Хранение состояния</div><div class="step">D1 хранит статусы и учебный прогресс</div><div class="step">Проверить плановые запуски и сбои источников</div></section><section class="branch" style="--tone:#894d05" data-id="4"><button class="name" type="button" aria-pressed="false">Обучение</button><div class="step">API и SQL</div><div class="step">Linux и диагностика по логам</div><div class="step">Support QA и мониторинг</div><div class="step">Сверить доступные уроки</div><div class="step">Дополнить следующий этап</div><div class="step">Проверить тесты и сохранение прогресса</div></section><section class="branch" style="--tone:#244abc" data-id="5"><button class="name" type="button" aria-pressed="false">Отклики и собеседования</button><div class="step">Проверить фикс, формат и график</div><div class="step">Подготовить письмо и отклик</div><div class="step">Уточнить обязанности, команду и нагрузку</div></section><section class="branch" style="--tone:#16724e" data-id="6"><button class="name" type="button" aria-pressed="false">Резюме и профили</button><div class="step">Резюме на площадках</div><div class="step">LinkedIn, Сетка и другие площадки</div><div class="step">Сравнить просмотры и ответы</div><div class="step">Понять, где нужны правки</div></section><section class="branch" style="--tone:#863564" data-id="7"><button class="name" type="button" aria-pressed="false">Поиск вне HH</button><div class="step">Банки, ритейл, производство и логистика</div><div class="step">Проверить каталоги и условия найма</div><div class="step">Добавить источники с полными карточками</div></section><section class="branch" style="--tone:#4d46a6" data-id="8"><button class="name" type="button" aria-pressed="false">Портфолио</button><div class="step">Учебные примеры диагностики и документации</div><div class="step">Подготовить примеры для портфолио</div><div class="step">Пополнять обезличенными кейсами</div></section></div><p id="empty" hidden>Все ветки скрыты. Выбери нужную или нажми «Показать все».</p></div></main><script>
+const boxes = Array.from(document.querySelectorAll('[data-toggle]'));
+const branches = Array.from(document.querySelectorAll('.branch'));
+const map = document.querySelector('#map');
+const links = document.querySelector('.links');
+let focus = null;
+function render() {
+  branches.forEach((branch, i) => {
+    branch.hidden = !boxes[i].checked;
+    branch.classList.toggle('active', focus === i);
+    branch.classList.toggle('dim', focus !== null && focus !== i);
+    branch.querySelector('button').setAttribute('aria-pressed', String(focus === i));
+  });
+  const visible = branches.filter(branch => !branch.hidden);
+  document.querySelector('#empty').hidden = Boolean(visible.length);
+  document.querySelector('#rail').hidden = !visible.length;
+  const center = map.clientWidth / 2;
+  links.replaceChildren(...visible.map(branch => {
+    const index = Number(branch.dataset.id);
+    const x = branch.offsetLeft + branch.offsetWidth / 2;
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d', 'M '+center+' 0 C '+center+' 19 '+x+' 10 '+x+' 34');
+    path.setAttribute('stroke',getComputedStyle(branch).getPropertyValue('--tone'));
+    path.setAttribute('fill','none');
+    path.setAttribute('stroke-width','3');
+    path.setAttribute('opacity',focus === null || focus === index ? '1' : '.24');
+    return path;
+  }));
+}
+boxes.forEach((box,i)=>box.addEventListener('change',()=>{
+  if (!box.checked && focus === i) focus = null;
+  render();
+}));
+branches.forEach((branch,i)=>branch.querySelector('button').addEventListener('click',()=>{
+  focus = focus === i ? null : i;
+  render();
+}));
+document.querySelector('.reset').addEventListener('click',()=>{
+  boxes.forEach(box=>{box.checked=true;});
+  focus=null;
+  render();
+});
+window.addEventListener('resize',render);
+render();
+</script></html>
