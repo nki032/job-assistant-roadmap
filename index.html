@@ -44,7 +44,13 @@ h1 { font-weight:800; letter-spacing:-.04em }
 .branch.active { outline:0; background:#ebf1f6 }
 .branch.active .name { text-decoration:underline }
 .step-list { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; margin:10px 0 0; padding:0; border:0; position:relative }
-.step-list::before { content:""; position:absolute; left:0; right:0; top:2px; border-top:3px solid var(--tone) }
+@media(min-width:901px) {
+  .step-list { grid-auto-flow:row; grid-template-columns:repeat(auto-fit,minmax(min(100%, 136px),1fr)); row-gap:12px }
+  .step-list > .step { max-width:none; border-top:3px solid var(--tone); padding-top:13px }
+  .step-list > .step::before { top:-6px }
+}
+.step.planned { color:#435361 }
+.step.planned::before { border-style:dashed }
 .step { padding:17px 9px 2px 0; font-size:12px; max-width:180px }
 .step::before { left:0; top:-1px; width:8px; height:8px; border:2px solid var(--tone); background:white }
 .step:last-child { padding-bottom:2px }
@@ -79,23 +85,23 @@ nav { gap:8px 15px }
 <section class="group" style="--tone:#20645c">
 <h2>Вакансии</h2>
 <div class="branches">
-<section class="branch" data-id="0"><button type="button" class="name" aria-pressed="false">Поиск вакансий</button><ul class="step-list"><li class="step">Почта, RSS, HH и Apify</li><li class="step">Карьерные сайты работодателей</li><li class="step">Чтение полной карточки</li><li class="step">Карточка доступна → передать в отбор</li><li class="step">Карточка недоступна → отметить в сводке</li></ul></section>
-<section class="branch" data-id="1"><button type="button" class="name" aria-pressed="false">Отбор</button><ul class="step-list"><li class="step">Опыт L2 и сопровождение приложений</li><li class="step">Сверить город и формат</li><li class="step">Сверить оплату и условия</li><li class="step">Сверить требования и историю</li><li class="step">Подходит → приоритет или резерв</li><li class="step">Уже обработана → пропустить повтор</li></ul></section>
-<section class="branch" data-id="7"><button type="button" class="name" aria-pressed="false">Поиск вне HH</button><ul class="step-list"><li class="step">Банки, ритейл, производство и логистика</li><li class="step">Проверить каталоги и условия найма</li><li class="step">Добавить источники с полными карточками</li></ul></section>
+<section class="branch" data-id="0"><button type="button" class="name" aria-pressed="false">Поиск вакансий</button><ul class="step-list"><li class="step">Почтовые алерты и RSS</li><li class="step">HH через Apify: читать готовые выгрузки</li><li class="step">Публичный поиск HH: отдельно от Apify</li><li class="step">Читать полную карточку и исключать архив</li><li class="step">Доступная карточка → отбор</li><li class="step">Недоступная карточка → пробел в покрытии</li></ul></section>
+<section class="branch" data-id="1"><button type="button" class="name" aria-pressed="false">Отбор</button><ul class="step-list"><li class="step">Сопоставить задачи с опытом L2 и сопровождением приложений</li><li class="step">Сверить город, формат и график</li><li class="step">Отделить фикс от премий, скрытую оплату пометить</li><li class="step">Сверить требования и историю</li><li class="step">Подходит → приоритет или резерв</li><li class="step">Дубль, отклик или отказ в истории → пропустить</li><li class="step planned">Проверить: отдельные профили L2 и Senior</li></ul></section>
+<section class="branch" data-id="7"><button type="button" class="name" aria-pressed="false">Поиск вне HH</button><ul class="step-list"><li class="step">Карьерные сайты банков, торговли, производства и логистики</li><li class="step">SuperJob: поиск при наличии ключа</li><li class="step">Greenhouse и Lever: полные карточки по ссылкам из писем</li><li class="step">LinkedIn: распознать письмо, открыть карточку вручную</li><li class="step">Добавлять источники с полными карточками</li></ul></section>
 </div></section>
 <section class="group" style="--tone:#884b34">
 <h2>Карьерные материалы</h2>
 <div class="branches">
-<section class="branch" data-id="5"><button type="button" class="name" aria-pressed="false">Отклики и собеседования</button><ul class="step-list"><li class="step">Проверить фикс, формат и график</li><li class="step">Подготовить письмо и отклик</li><li class="step">Уточнить обязанности, команду и нагрузку</li></ul></section>
-<section class="branch" data-id="6"><button type="button" class="name" aria-pressed="false">Резюме и профили</button><ul class="step-list"><li class="step">Резюме на площадках</li><li class="step">LinkedIn, Сетка и другие площадки</li><li class="step">Сравнить просмотры и ответы</li><li class="step">Понять, где нужны правки</li></ul></section>
+<section class="branch" data-id="5"><button type="button" class="name" aria-pressed="false">Отклики и собеседования</button><ul class="step-list"><li class="step">Проверить фикс, формат и график</li><li class="step">Подготовить письмо, отправить отклик вручную</li><li class="step">Уточнить обязанности, команду и нагрузку</li><li class="step planned">Проверить: следующий шаг после отклика и недельная конверсия</li></ul></section>
+<section class="branch" data-id="6"><button type="button" class="name" aria-pressed="false">Резюме и профили</button><ul class="step-list"><li class="step">Резюме на площадках</li><li class="step">LinkedIn, Сетка и другие площадки</li><li class="step">Сравнить просмотры и ответы</li><li class="step">Понять, где нужны правки</li><li class="step planned">Проверить: связка карточки вакансии с ATS Screener</li></ul></section>
 <section class="branch" data-id="8"><button type="button" class="name" aria-pressed="false">Портфолио</button><ul class="step-list"><li class="step">Учебные примеры диагностики и документации</li><li class="step">Подготовить примеры для портфолио</li><li class="step">Пополнять обезличенными кейсами</li></ul></section>
 </div></section>
 <section class="group" style="--tone:#415992">
 <h2>Бот и обучение</h2>
 <div class="branches">
-<section class="branch" data-id="2"><button type="button" class="name" aria-pressed="false">Рассылка</button><ul class="step-list"><li class="step">Карточка вакансии</li><li class="step">Черновик сопроводительного</li><li class="step">Отправка в Telegram</li><li class="step">Сохранить подтверждение доставки</li><li class="step">Показать результат проверки источников</li></ul></section>
-<section class="branch" data-id="3"><button type="button" class="name" aria-pressed="false">Облачная работа</button><ul class="step-list"><li class="step">GitHub Actions запускает поиск</li><li class="step">Cloudflare Worker отвечает на команды</li><li class="step">Хранение состояния</li><li class="step">D1 хранит статусы и учебный прогресс</li><li class="step">Проверить плановые запуски и сбои источников</li></ul></section>
-<section class="branch" data-id="4"><button type="button" class="name" aria-pressed="false">Обучение</button><ul class="step-list"><li class="step">API и SQL</li><li class="step">Linux и диагностика по логам</li><li class="step">Support QA и мониторинг</li><li class="step">Сверить доступные уроки</li><li class="step">Дополнить следующий этап</li><li class="step">Проверить тесты и сохранение прогресса</li></ul></section>
+<section class="branch" data-id="2"><button type="button" class="name" aria-pressed="false">Рассылка</button><ul class="step-list"><li class="step">Карточка вакансии и черновик письма</li><li class="step">Отправить сводку в Telegram</li><li class="step">Если подходящих нет и проверка полная → короткое сообщение</li><li class="step">Если проверка неполная → сообщить о пробеле</li><li class="step">Сохранить подтверждение и возобновлять с неотправленной части</li><li class="step">Отдельный запуск: письма к уже присланным вакансиям</li></ul></section>
+<section class="branch" data-id="3"><button type="button" class="name" aria-pressed="false">Облачная работа</button><ul class="step-list"><li class="step">GitHub Actions: сбор почты, Apify и RSS ежедневно</li><li class="step">Глубокий обзор и каталоги компаний раз в три дня</li><li class="step">Цель 12:00 МСК, резервные запуски в 15:00 и 19:00</li><li class="step">После пропуска догнать период от последней полной проверки</li><li class="step">SQLite и артефакты Actions: история и защита от повторов</li><li class="step">Cloudflare Worker: команды бота. D1: статусы и учебный прогресс</li><li class="step planned">Проверить: ручная пауза рассылки</li></ul></section>
+<section class="branch" data-id="4"><button type="button" class="name" aria-pressed="false">Обучение</button><ul class="step-list"><li class="step">Mini App: уроки отдельно от потока вакансий</li><li class="step">API и SQL: HTTP-01 описан и реализован в репозитории</li><li class="step">Текст, практика и тест. Прогресс сохраняется в D1</li><li class="step planned">В плане: остальные этапы API и SQL</li><li class="step planned">В плане: Linux и диагностика по логам</li><li class="step planned">В плане: Support QA и мониторинг</li></ul></section>
 </div></section>
 </div>
 <p id="empty" hidden>Все ветки скрыты.</p>
@@ -141,4 +147,5 @@ render();
 </script>
 </body>
 </html>
+
 
